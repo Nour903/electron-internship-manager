@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+StagiFacile-win32-x64/
+*.exe
+*.dmg
+*.deb
+*.rpm
+
+# Database files (contient des données personnelles)
+databases/
+*.db
+*.db-journal
+
+# Generated files
+attestations/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local

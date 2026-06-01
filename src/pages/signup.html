@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Signup</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #cdf1ff; /* Light pastel background for a clean look */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column; /* Stack content vertically */
+      justify-content: center; /* Center content vertically */
+      align-items: center; /* Center content horizontally */
+      height: 100vh;
+    }
+
+    .signup-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    h1 {
+      color: #2fb362; /* Dark grey for better readability */
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo-form-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 800px; /* Adjust as needed */
+      background: #ffffff; /* White background for a clean and modern look */
+      padding: 40px; /* Increased padding */
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Softer shadow for a subtle effect */
+    }
+
+    .logo {
+      max-width: 200px; /* Adjust as needed */
+      margin-right: 60px; /* Space between logo and form */
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 400px; /* Adjust as needed */
+    }
+
+    form div {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="password"] {
+      width: 100%;
+      padding: 15px; /* Increased padding */
+      margin: 5px 0;
+      border: 1px solid #cccccc; /* Light grey border for a subtle look */
+      border-radius: 5px;
+      font-size: 16px; /* Slightly decreased font size for better balance */
+      background-color: #f9f9f9; /* Light grey background for inputs */
+      color: #333333; /* Dark grey text for better readability */
+    }
+
+    form button {
+      width: 100%;
+      padding: 15px; /* Increased padding */
+      background: #ff9900; /* Blue background for a vibrant look */
+      border: none;
+      color: #ffffff;
+      border-radius: 5px;
+      font-size: 18px; /* Increased font size */
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    form button:hover {
+      background: #ffba53; /* Darker blue on hover for a nice effect */
+    }
+
+    p {
+      margin-top: 20px;
+      color: #333333; /* Dark grey text for better readability */
+    }
+
+    a {
+      color: #4d7cbe; /* Blue color for links */
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h1>Création compte</h1>
+    <div class="logo-form-wrapper">
+      <img src="../assets/logo.png" alt="Logo" class="logo">
+      <form id="signup-form">
+        <div>
+          <label for="name">Nom :</label>
+          <input type="text" id="name" name="name" required><br>
+        </div>
+        <div>
+          <label for="email">Email :</label>
+          <input type="email" id="email" name="email" required><br>
+        </div>
+        <div>
+          <label for="password">Mot de passe :</label>
+          <input type="password" id="password" name="password" required><br>
+        </div>
+        <button type="submit" class="signup-button">S'inscrire</button>
+      </form>
+    </div>
+    <p>Vous avez déjà un compte ? <a href="login.html">Se connecter</a></p>
+  </div>
+  <script src="../scripts/renderer.js"></script>
+  <script src="../scripts/signup.js"></script>
+</body>
+</html>

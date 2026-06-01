@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informations Stagiaire</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #335fab;
+      
+        }
+        .container {
+            max-width: 800px; /* Decreased width */
+            width: 100%;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 0 100px rgba(0, 0, 0, 0.54);
+            border-radius: 10px;
+            overflow-y: auto;
+            border: 2px solid #000; /* Black border for contrast */
+        }
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .form-left, .form-right {
+            width: 48%;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .btn-center {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .form-control-static {
+            padding: .375rem .75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            background-color: #e9ecef;
+        }
+        .form-control-static-inline {
+            display: inline-block;
+            padding: .375rem .75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            background-color: #e9ecef;
+        }
+        .form-group label {
+            font-weight: bold;
+            color: #4d7cbe; /* Blue color for labels */
+        }
+        .back-arrow {
+            position: absolute;
+            top: 5px;
+            left: 40px;
+            font-size: 70px; /* Increased font size */
+            font-weight: bold; /* Thicker arrow */
+            color: #fff; /* White color */
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .back-arrow:hover {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* White glow on hover */
+        }
+        h1 {
+            color: #f8982d; /* Green color for heading */
+        }
+        .form-control {
+            border: 1px solid #4d7cbe; /* Blue border for inputs */
+        }
+        .btn-primary {
+            background-color: #ff0000; /* Red background for primary button */
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #ffba53; /* Yellow background on hover */
+        }
+        .btn-secondary {
+            background-color: #808080; /* Gray background for secondary button */
+            border: none;
+        }
+        .btn-secondary:hover {
+            background-color: #4d7cbe; /* Blue background on hover */
+        }
+    </style>
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="back-arrow" onclick="window.location.href='list.html'">&larr;</div>
+        <h1 class="text-center">Informations Stagiaire</h1>
+        <form id="internForm" enctype="multipart/form-data">
+          <div class="form-container">
+            <div class="form-left">
+              <div class="form-group">
+                <label for="nom">Nom & Prénom :</label>
+                <p id="nom" class="form-control-static"></p>
+              </div>
+              <div class="form-group">
+                <label for="date_naissance">Date de naissance :</label>
+                <p id="date_naissance" class="form-control-static"></p>
+              </div>
+              <div class="form-group">
+                <label for="cin">N° CIN :</label>
+                <p id="cin" class="form-control-static"></p>
+              </div>
+              <div class="form-group">
+                <label for="duree_stage">Durée du Stage :</label><br>
+                <label for="date_debut">Du </label>
+                <p id="date_debut" class="form-control-static-inline"></p>
+                <label for="date_fin">Au </label>
+                <p id="date_fin" class="form-control-static-inline"></p>
+              </div>
+              <div class="form-group">
+                <label for="sujet_projet">Sujet Projet:</label>
+                <p id="sujet_projet" class="form-control-static"></p>
+              </div>
+            </div>
+            <div class="form-right">
+              <div class="form-group">
+                <label for="rapport_journalier">Insérer Rapport Journalier:</label>
+                <input type="file" id="rapport_journalier" name="rapport_journalier" class="form-control">
+                <p class="file-path" id="rapport_journalier_path"></p>
+              </div>
+              <div class="form-group">
+                <label for="copie_projet">Insérer Copie Projet (Compréssé ou Zippé):</label>
+                <input type="file" id="copie_projet" name="copie_projet" class="form-control">
+                <p class="file-path" id="copie_projet_path"></p>
+              </div>
+              <div class="form-group">
+                <label for="documents_divers">Insérer Documents Divers (Evaluations):</label>
+                <input type="file" id="documents_divers" name="documents_divers" class="form-control">
+                <p class="file-path" id="documents_divers_path"></p>
+              </div>
+              <div class="form-group">
+                <label for="rapport_pfe">Insérer Rapport PFE:</label>
+                <input type="file" id="rapport_pfe" name="rapport_pfe" class="form-control">
+                <p class="file-path" id="rapport_pfe_path"></p>
+              </div>
+            </div>
+          </div>
+          <div class="btn-center">
+            <button type="button" id="validerButton" class="btn btn-primary">Valider</button>
+          </div>
+        </form>
+      </div>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const internId = urlParams.get('id');
+
+          if (internId) {
+            window.api.getInternById(internId)
+              .then(intern => {
+                console.log('Intern data fetched:', intern);
+                document.getElementById('nom').textContent = intern.nom;
+                document.getElementById('date_naissance').textContent = intern.date_naissance;
+                document.getElementById('cin').textContent = intern.cin;
+                document.getElementById('date_debut').textContent = intern.date_debut;
+                document.getElementById('date_fin').textContent = intern.date_fin;
+                document.getElementById('sujet_projet').textContent = intern.sujet_projet;
+
+                const fileInputs = document.querySelectorAll('input[type="file"]');
+                fileInputs.forEach(input => {
+                  const storedFilePath = localStorage.getItem(`${internId}_${input.id}`);
+                  if (storedFilePath) {
+                    input.setAttribute('data-file-path', storedFilePath);
+                    const fileName = storedFilePath.split('\\').pop();
+                    document.getElementById(`${input.id}_path`).innerHTML = `<a href="#" onclick="openFile('${storedFilePath}')">${fileName}</a>`;
+                  }
+                });
+              })
+              .catch(error => {
+                console.error('Error:', error);
+                alert('Échec de la récupération des données du stagiaire. Veuillez réessayer plus tard.');
+              });
+          } else {
+            alert('Aucun ID de stagiaire trouvé dans l\'URL.');
+          }
+
+          
+          const currentInternId = internId;
+
+          document.getElementById('validerButton').addEventListener('click', function() {
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            let filesSelected = false;
+
+            fileInputs.forEach(input => {
+              if (input.files.length > 0 || input.getAttribute('data-file-path')) {
+                filesSelected = true;
+              }
+            });
+
+            if (filesSelected) {
+              const userConfirmed = confirm("Voulez-vous imprimer l'attestation de fin de stage ?");
+              if (userConfirmed) {
+                if (currentInternId) {
+                  window.api.getInternById(currentInternId)
+                    .then(intern => {
+                      console.log('Intern data fetched:', intern);
+                      return window.api.fillPdf(intern);
+                    })
+                    .then(outputPath => {
+                      console.log('PDF généré à :', outputPath);
+                      alert('Attestation de fin de stage générée avec succès.');
+                      return window.api.shell.openPath(outputPath);
+                    })
+                    .catch(error => {
+                      console.error('Error:', error);
+                      alert('Échec de la génération de l\'attestation de fin de stage. Veuillez réessayer plus tard.');
+                    });
+                } else {
+                  alert('Aucun ID de stagiaire trouvé dans l\'URL.');
+                }
+              }
+            } else {
+              alert("Aucun fichier sélectionné. Veuillez télécharger au moins un fichier.");
+            }
+          });
+
+          const fileInputs = document.querySelectorAll('input[type="file"]');
+          fileInputs.forEach(input => {
+            input.addEventListener('change', (event) => {
+              const file = event.target.files[0];
+              if (file) {
+                const filePath = file.path.replace(/\\/g, '\\\\');
+                localStorage.setItem(`${internId}_${input.id}`, filePath);
+                const fileName = filePath.split('\\').pop();
+                document.getElementById(`${input.id}_path`).innerHTML = `<a href="#" onclick="openFile('${filePath}')">${fileName}</a>`;
+              }
+            });
+          });
+        });
+
+        function openFile(filePath) {
+          if (!filePath) {
+            alert('Aucun chemin de fichier trouvé.');
+            return;
+          }
+
+          console.log('openFile called with:', filePath);
+          window.api.shell.openPath(filePath).then((result) => {
+            if (result) {
+              console.error('Error opening file:', result);
+              alert('Échec de l\'ouverture du fichier.');
+            }
+          }).catch((error) => {
+            console.error('Error opening file:', error);
+            alert('Échec de l\'ouverture du fichier.');
+          });
+        }
+      </script>
+</body>
+</html>

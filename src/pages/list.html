@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des Stagiaires</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background-color: #fafff0;
+    }
+    .container {
+      width: 100%; /* Make the container full width */
+      max-width: 100%; /* Ensure the container does not exceed the viewport width */
+      margin: 0 auto; /* Center the container */
+      padding: 20px;
+      overflow-x: hidden; /* Prevent horizontal scrolling */
+    }
+    .table-responsive {
+      margin-top: 10px; /* Reduced top margin */
+      overflow-y: auto; /* Enable vertical scrolling */
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group {
+      margin-bottom: 10px; /* Reduced bottom margin */
+      display: flex;
+      justify-content: center; /* Center the search bar */
+    }
+    .form-control {
+      width: 50%; /* Smaller width */
+      border-radius: 20px; /* Round edges */
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow */
+    }
+    .alert {
+      margin-top: 10px; /* Reduced top margin */
+    }
+    .btn-sm {
+      margin-right: 5px;
+    }
+    table {
+      width: 100%; /* Stretch table to the full width of the container */
+      table-layout: auto; /* Allow table to adjust column width based on content */
+      border-collapse: collapse; /* Ensure borders are collapsed */
+      border: 1px solid #ddd; /* Add border to table */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add shadow to table */
+      font-family: 'Arial', sans-serif; /* Professional font for table text */
+    }
+    th, td {
+      text-align: center;
+      vertical-align: middle;
+      padding: 8px; /* Add padding for better spacing */
+      word-wrap: break-word; /* Ensure content wraps within the cell */
+    }
+    th {
+      background-color: #3856a9;
+      color: white;
+      position: sticky; /* Make the header row stay visible */
+      top: 0; /* Stick to the top */
+      z-index: 1; /* Ensure the header row is above the table content */
+    }
+    td {
+      background-color: #ffffffa4;
+      color: #000000d0;
+      font-size: 16.5px;
+    }
+    .table-hover tbody tr:hover {
+      background-color: #d1ecf1; /* Changed hover color */
+      cursor: pointer;
+    }
+    .btn {
+      border-radius: 0;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Pushes the other content to the left */
+      background-image: url('../assets/logo.png');
+      background-repeat: no-repeat;
+      background-position: 20px center; /* Moved logo slightly to the right */
+      background-size: 190px 65px; /* Smaller logo size */
+      padding-left: 250px; /* Adjusted padding to accommodate the moved logo */
+      width: 100%;
+      height: 100px; /* Increased height for a vertically longer navbar */
+      font-size: 1.25rem; /* Increased font size for navigation bar */
+      background-color: #cbf0ff; /* Blue background for navbar */
+      color: #fff; /* White text for navbar */
+      box-shadow: 0 10px 8px rgba(0, 0, 0, 0.1); /* Fitting shadow for navbar */
+      margin-bottom: 0; /* Removed bottom margin */
+    }
+    .navbar-brand {
+      color: #fff; /* White text for brand */
+    }
+    .navbar-nav .nav-link {
+      color: #fff; /* White text for nav links */
+      text-decoration: none; /* Remove underline */
+    }
+    .navbar-nav .nav-link:hover {
+      color: #190d52; /* Yellow text on hover */
+      text-decoration: underline; /* Underline on hover */
+      text-decoration-thickness: 2px; /* Thicker underline */
+    }
+    .navbar-nav .nav-link.active {
+      text-decoration: underline; /* Underline for active link */
+    }
+    h1 {
+      color: #f8982d; /* Green color for heading */
+    }
+    label {
+      color: #4d7cbe; /* Blue color for labels */
+      font-weight: bold;
+    }
+    .btn-primary {
+      background-color: #ff0000; /* Red background for primary button */
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #ffba53; /* Yellow background on hover */
+    }
+    .btn-secondary {
+      background-color: #808080; /* Gray background for secondary button */
+      border: none;
+    }
+    .btn-secondary:hover {
+      background-color: #4d7cbe; /* Blue background on hover */
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <a class="navbar-brand" href="#" style="font-weight: bold; color: darkred; font-family: 'Comic Sans MS', cursive, sans-serif;">Gestionnaire de Stagiaires</a>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="main.html">Nouveau Stagiaire</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="list.html">Liste</a>
+        </li>
+      
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+    <h1 class="text-center">Liste des Stagiaires</h1>
+    <form>
+      <div class="form-group">
+        <input type="text" id="cinSearch" class="form-control" placeholder="Rechercher par CIN">
+      </div>
+      <div id="notFoundMessage" class="alert alert-warning" style="display: none;">
+        Stagiaire non trouvé
+      </div>
+      <div class="table-responsive" style="max-height: 70vh; overflow-y: auto;">
+        <table class="table table-hover" id="internTable">
+          <thead>
+            <tr>
+              <th>Nom & Prénom</th>
+              <th>Date de naissance</th>
+              <th>N° CIN</th>
+              <th>Date & lieu de Délivrance</th>
+              <th>Adresse</th>
+              <th>Etablissement Universitaire</th>
+              <th>Nom de Etablissement Universitaire</th>
+              <th>Type Stage</th>
+              <th>Période du Stage</th>
+              <th>Sujet Projet</th>
+              <th>Encadreur</th>
+              <th>Direction Tutueur</th>
+              <th>Copie CIN</th>
+              <th>Lettre d'Affectation</th>
+              <th>Demande de Stage</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="internList">
+            <!-- Interns will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function openFile(filePath) {
+      if (!filePath) {
+        alert('Le chemin du fichier n\'est pas disponible.');
+        return;
+      }
+      
+      window.api.shell.openPath(filePath).then((result) => {
+        if (result) {
+          console.error('Erreur lors de l\'ouverture du fichier :', result);
+          alert('Échec de l\'ouverture du fichier.');
+        }
+      }).catch((error) => {
+        console.error('Erreur lors de l\'ouverture du fichier :', error);
+        alert('Échec de l\'ouverture du fichier.');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let internsData = [];
+
+      const userEmail = localStorage.getItem('userEmail'); // Retrieve the logged-in user's email
+      if (!userEmail) {
+        console.error('L\'email de l\'utilisateur n\'est pas trouvé dans le localStorage');
+        alert('L\'email de l\'utilisateur n\'est pas trouvé. Veuillez vous reconnecter.');
+        return;
+      }
+      console.log('getInterns appelé pour :', userEmail);
+
+      window.api.getInterns(userEmail)
+        .then(data => {
+          internsData = data;
+          populateInternList(internsData);
+        })
+        .catch(error => console.error('Erreur :', error));
+
+      const cinSearch = document.getElementById('cinSearch');
+      cinSearch.addEventListener('input', () => {
+        const searchValue = cinSearch.value.trim().toLowerCase();
+        const filteredInterns = internsData.filter(intern => intern.cin && intern.cin.toLowerCase().startsWith(searchValue));
+        if (filteredInterns.length > 0) {
+          document.getElementById('notFoundMessage').style.display = 'none';
+          document.getElementById('internTable').style.display = 'table';
+          populateInternList(filteredInterns);
+        } else {
+          document.getElementById('notFoundMessage').style.display = 'block';
+          document.getElementById('internTable').style.display = 'none';
+        }
+      });
+
+      function populateInternList(interns) {
+        const list = document.getElementById('internList');
+        list.innerHTML = '';
+        interns.forEach(intern => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td data-field="nom" data-id="${intern.id}">${intern.nom}</td>
+            <td data-field="date_naissance" data-id="${intern.id}">${intern.date_naissance}</td>
+            <td data-field="cin" data-id="${intern.id}">${intern.cin}</td>
+            <td data-field="date_delivrance" data-id="${intern.id}">${intern.date_delivrance}</td>
+            <td data-field="adresse" data-id="${intern.id}">${intern.adresse}</td>
+            <td data-field="etablissement" data-id="${intern.id}">${intern.etablissement}</td>
+            <td data-field="nom_etablissement" data-id="${intern.id}">${intern.nom_etablissement}</td>
+            <td data-field="typeStage" data-id="${intern.id}">${intern.typeStage}</td>
+            <td data-field="date_debut" data-id="${intern.id}">${intern.date_debut} - ${intern.date_fin}</td>
+            <td data-field="sujet_projet" data-id="${intern.id}">${intern.sujet_projet}</td>
+            <td data-field="encadreur" data-id="${intern.id}">${intern.encadreur}</td>
+            <td data-field="direction" data-id="${intern.id}">${intern.direction}</td>
+            <td data-field="copie_cin" data-id="${intern.id}"><a href="#" onclick="event.stopPropagation(); openFile('${intern.copie_cin}')">Voir</a></td>
+            <td data-field="lettre_affectation" data-id="${intern.id}"><a href="#" onclick="event.stopPropagation(); openFile('${intern.lettre_affectation}')">Voir</a></td>
+            <td data-field="demande_stage" data-id="${intern.id}"><a href="#" onclick="event.stopPropagation(); openFile('${intern.demande_stage}')">Voir</a></td>
+            <td>
+              <button class="btn btn-danger btn-sm" onclick="deleteIntern(${intern.id})">Supprimer</button>
+            </td>
+          `;
+          row.addEventListener('click', (event) => {
+            if (!event.target.closest('button')) {
+              const { id, latitude, longitude } = intern;
+              window.location.href = `final.html?id=${id}&lat=${latitude}&lon=${longitude}`;
+            }
+          });
+          list.appendChild(row);
+        });
+      }
+
+      window.deleteIntern = function(id) {
+        if (confirm('Êtes-vous sûr de vouloir supprimer ce stagiaire ?')) {
+          window.api.deleteIntern(id)
+            .then(() => {
+              internsData = internsData.filter(intern => intern.id !== id);
+              populateInternList(internsData);
+            })
+            .catch(error => console.error('Erreur :', error));
+        }
+      };
+
+      // Add this script to keep the underline on the active nav link
+      const currentLocation = location.href;
+      const menuItem = document.querySelectorAll('.nav-link');
+      const menuLength = menuItem.length;
+      for (let i = 0; i < menuLength; i++) {
+          if (menuItem[i].href === currentLocation) {
+              menuItem[i].className += " active";
+          }
+      }
+    });
+  </script>
+</body>
+</html>
